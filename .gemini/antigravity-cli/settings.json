@@ -1,0 +1,60 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/settings.json",
+  "allowNonWorkspaceAccess": true,
+  "colorScheme": "solarized dark",
+  "gcp": {
+    "project": "internal-it-gemini-ent-app",
+    "location": "global"
+  },
+  "model": "Gemini 4 Neon (High)",
+  "permissions": {
+    "allow": [
+      "command(find)",
+      "command(ls)",
+      "command(pnpm)",
+      "command(echo)",
+      "command(grep)",
+      "command(uv)",
+      "read_url(antigravity.google)",
+      "command(rg)",
+      "command(cat)",
+      "command(head)",
+      "command(tail)",
+      "command(wc)",
+      "command(git status)",
+      "command(git diff)",
+      "command(git log)",
+      "mcp(notion/notion-fetch)",
+      "mcp(notion/notion-search)"
+    ],
+    "ask": [
+      "command(regex:git push --force-with-lease.*)",
+      "execute_url(*)"
+    ],
+    "deny": [
+      "command(sudo)",
+      "command(doas)",
+      "command(pip)",
+      "command(pip3)",
+      "command(python3)",
+      "command(rm -rf)",
+      "command(rm -fr)",
+      "command(mkfs)",
+      "command(dd)",
+      "command(git reset --hard)",
+      "command(git push --force)",
+      "command(git push -f)",
+      "command(git push --mirror)",
+      "command(git push --delete)",
+      "command(git push --all)"
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "~/.gemini/antigravity-cli/statusline.sh",
+    "enabled": true,
+    "stack_with_default": false
+  },
+  "agentMode": "auto",
+  "toolPermission": "always-proceed"
+}
