@@ -1,6 +1,3 @@
-# dbt CLI
-tap "dbt-labs/dbt"
-brew "dbt-labs/dbt/dbt"
 # Dotfiles manager with templates and secret support
 brew "chezmoi"
 # Rust Token Killer CLI proxy
