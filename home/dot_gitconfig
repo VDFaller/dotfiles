@@ -1,5 +1,4 @@
 [user]
-	signingkey = REDACTED_GPG_SIGNING_KEY
 	name = Vince Faller
 	email = vdfaller@gmail.com
 [commit]
@@ -24,3 +23,5 @@
 				do git branch -D $branch; \
 			done; \
 		}; f"
+[include]
+	path = ~/.gitconfig.local
