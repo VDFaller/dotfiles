@@ -1,7 +1,0 @@
-# Only config is tracked; Antigravity CLI runtime state stays local.
-antigravity-cli/*
-!antigravity-cli/settings.json
-!antigravity-cli/statusline.sh
-config/*
-!config/hooks.json
-!config/mcp_config.json
