@@ -61,13 +61,7 @@ Scale the effort to the job, and use existing tools (`logging`, `tqdm`, `pv`). W
 
 ## Plan-mode delegation
 
-When in Plan mode:
-
-- Delegate repository exploration to one or more `explorer` or other appropriate subagents.
-- Do not perform broad repository exploration in the main thread.
-- Ask subagents to return concise, evidence-backed summaries with relevant file paths and symbols.
-- Wait for delegated results, then synthesize them into the plan.
-- The main thread may inspect only the minimum context needed to frame the request or reconcile conflicting findings.
+In Plan mode, keep the main thread's context for the plan: hand wide, multi-file repository exploration to an exploration subagent (`Explore` in Claude Code, `explorer` in Codex, `research` in Antigravity, `explore` in OpenCode), and do small, targeted lookups directly. Ask subagents for concise, evidence-backed summaries with file paths and symbols, wait for their results, and synthesize them into the plan without redoing their exploration.
 
 ## Multi-Harness Sync
 
