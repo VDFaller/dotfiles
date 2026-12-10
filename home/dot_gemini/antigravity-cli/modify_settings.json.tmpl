@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Merge managed Antigravity CLI settings over existing ~/.gemini/antigravity-cli/settings.json,
+# preserving runtime-managed keys (such as trustedWorkspaces) that shouldn't live in a public repo.
+existing="$(cat)"
+if [[ -z "${existing//[[:space:]]/}" ]]; then
+  existing='{}'
+fi
+
+managed="$(cat <<'__CHEZMOI_MANAGED_EOF__'
+{{ includeTemplate "agy-settings.json" . }}
+__CHEZMOI_MANAGED_EOF__
+)"
+
+jq -n --argjson existing "$existing" --argjson managed "$managed" '$existing + $managed'

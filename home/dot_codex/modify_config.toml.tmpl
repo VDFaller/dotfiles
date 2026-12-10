@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Render managed Codex config while preserving runtime-managed [projects.*] and [tui*]
+# sections from existing ~/.codex/config.toml so local repo trust never pollutes git.
+existing="$(cat)"
+
+cat <<'__CHEZMOI_MANAGED_EOF__'
+{{ includeTemplate "codex-config.toml" . }}
+__CHEZMOI_MANAGED_EOF__
+
+preserved="$(printf '%s\n' "$existing" | awk '
+  /^\[projects\./ || /^\[tui(\.|])/ { keep=1 }
+  /^\[/ && !(/^\[projects\./ || /^\[tui(\.|])/) { keep=0 }
+  keep { print }
+')"
+
+if [[ -n "${preserved//[[:space:]]/}" ]]; then
+  printf '\n%s\n' "$preserved"
+fi

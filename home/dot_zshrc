@@ -10,3 +10,6 @@ alias dbtr="$HOME/repos/dbt-fusion/target/release/dbt"
 
 # Default dbt static analysis mode (replaces --static-analysis strict)
 export DBT_STATIC_ANALYSIS=strict
+
+# Machine-local / private overrides (credentials, work env vars, installer PATHs)
+[[ -f "$HOME/.zshrc.local" ]] && source "$HOME/.zshrc.local"
