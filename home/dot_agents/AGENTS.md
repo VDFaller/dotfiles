@@ -25,9 +25,11 @@ Bare pip, pip3, and python3 invocations are blocked by a PreToolUse hook. Always
 * typer: CLI
 * polars: dataframes
 * pytorch: modeling
-* plotly: visualization
 * pydantic: data validation
 * pytest, ruff, ty, pre-commit: checking
+
+## BI & Visualization
+* dbt-charts: preferred BI and visualization tool
 
 ## General Ethos
 
